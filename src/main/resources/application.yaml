@@ -1,0 +1,34 @@
+server:
+  port: 8083
+
+cors:
+  allowed-origins:
+    - http://localhost:4200
+
+spring:
+  application:
+    name: api-agenda
+
+  datasource:
+    url: jdbc:oracle:thin:@//localhost:1521/FREEPDB1
+    username: coti
+    password: coti
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  ai:
+    model:
+      chat: openai
+    openai:
+      api-key: ${OPENAI_API_KEY}
+      chat:
+        model: gpt-6-luna
+
+jwt:
+  secret: c2fb4cbc-f223-40c7-8099-590838fd97b4
